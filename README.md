@@ -1,70 +1,132 @@
-# Дом мечты — Шангареевы
+<div align="center">
 
-React (Vite) + Node/Express + MongoDB. Первая версия: **Главная**, **Другие мечты**, **Садака**.
-Остальное (Мамин уголок, Хадисы, Что учесть и т.д.) — следующим шагом.
+<br />
 
-## Структура
+# 🏡 Dream Home
+
+### _A family dashboard for shared dreams and goals_
+
+<br />
+
+![React](https://img.shields.io/badge/React-18-8A5A44?style=flat-square&logo=react&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-5-8A5A44?style=flat-square&logo=vite&logoColor=white)
+![Express](https://img.shields.io/badge/Express-4-3F4A3C?style=flat-square&logo=express&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-3F4A3C?style=flat-square&logo=mongodb&logoColor=white)
+![Netlify](https://img.shields.io/badge/Netlify-Frontend-8A5A44?style=flat-square&logo=netlify&logoColor=white)
+![Render](https://img.shields.io/badge/Render-Backend-3F4A3C?style=flat-square&logo=render&logoColor=white)
+
+<br />
+
+> A dashboard where a family saves for a home together and follows
+> personal goals: study, languages, books and travel. The interface is in Russian.
+
+<br />
+
+</div>
+
+---
+
+## ✨ Features
+
+- **🏠 Shared goal** — see how close the family is to the dream home
+- **✨ Other dreams** — add a dream and save for it separately
+- **✈️ Travel** — plan trips and their budgets
+- **💝 Sadaqa** — set aside money for good causes
+- **🎯 Personal goals** — study, languages, books, career and Quran for each person
+- **🎧 Listening log** — add a YouTube playlist and mark sessions
+- **↕️ Drag and drop** — change the order of items
+
+---
+
+## 🧰 Tools & Tech Stack
+
+| Layer        | Tools                                         |
+| ------------ | --------------------------------------------- |
+| **Frontend** | React 18, Vite 5                              |
+| **Backend**  | Node.js, Express 4                            |
+| **Database** | MongoDB with Mongoose                         |
+| **Uploads**  | Multer                                        |
+| **Hosting**  | Netlify for the client, Render for the server |
+
+---
+
+## 📁 Project Structure
 
 ```
-client/   — React-фронтенд (деплоится на Netlify)
-server/   — Express API (деплоится на Render)
+Dream-home-platform/
+├── client/src/
+│   ├── components/          # One file for each tab
+│   ├── data/                # Languages, countries and texts
+│   ├── hooks/
+│   └── api.js               # API client
+├── server/
+│   ├── index.js             # Express app
+│   ├── models/              # MongoDB schemas
+│   └── routes/              # API routes
+├── legacy-single-file/      # The first version, one HTML file
+└── docs/SETUP.md            # Hosting guide in Russian
 ```
 
-## 1. Локальный запуск
+---
 
-### Backend
+## 🚀 Getting Started
+
+**1. Clone the repository**
+
 ```bash
-cd server
-cp .env.example .env      # впишите свой MONGODB_URI
-npm install
-npm run dev                # http://localhost:4000
+git clone https://github.com/KausarShangareeva/Dream-home-platform.git
+cd Dream-home-platform
 ```
 
-### Frontend
+**2. Install dependencies**
+
 ```bash
-cd client
-cp .env.example .env       # VITE_API_URL=http://localhost:4000/api
-npm install
-npm run dev                 # http://localhost:5173
+# Frontend
+cd client && npm install
+
+# Backend, in a second terminal
+cd server && npm install
 ```
 
-## 2. MongoDB Atlas
+**3. Configure environment variables**
 
-1. [cloud.mongodb.com](https://cloud.mongodb.com) → создать бесплатный кластер (M0)
-2. Database Access → создать пользователя с паролем
-3. Network Access → **Allow access from anywhere** (0.0.0.0/0) — иначе Render не сможет подключиться
-4. Connect → Drivers → скопировать строку вида
-   `mongodb+srv://USER:PASSWORD@cluster0.xxxxx.mongodb.net/dream-home?retryWrites=true&w=majority`
-   — это и есть `MONGODB_URI`
+`server/.env`
 
-## 3. Деплой backend на Render
+```env
+MONGODB_URI=your-mongodb-uri
+CLIENT_ORIGIN=http://localhost:5173
+PORT=4000
 
-1. Залейте папку `server/` в свой GitHub-репозиторий (или весь проект целиком — Render можно направить в конкретную подпапку)
-2. render.com → **New → Web Service** → подключить репозиторий
-3. **Root Directory**: `server` (если пушите весь монорепо целиком)
-4. **Build Command**: `npm install`
-5. **Start Command**: `npm start`
-6. В **Environment** добавьте переменные:
-   - `MONGODB_URI` — строка из шага 2
-   - `CLIENT_ORIGIN` — адрес вашего сайта на Netlify (можно временно `*`, потом заменить на реальный)
-7. Deploy. После деплоя Render даст адрес вида `https://dream-home-server.onrender.com`
+# Optional: fill in a YouTube playlist automatically
+YOUTUBE_API_KEY=your-youtube-key
+```
 
-⚠️ На бесплатном тарифе Render сервер "засыпает" после ~15 минут без запросов — первый запрос после паузы может занять 30-60 секунд.
+`client/.env`
 
-## 4. Деплой frontend на Netlify
+```env
+VITE_API_URL=http://localhost:4000/api
+```
 
-1. `client/` → залить в тот же (или отдельный) репозиторий
-2. Netlify → **Add new site → Import from Git** → выбрать репозиторий
-3. **Base directory**: `client`
-4. **Build command**: `npm run build`
-5. **Publish directory**: `client/dist`
-6. **Environment variables**: `VITE_API_URL` = `https://dream-home-server.onrender.com/api` (адрес из шага Render)
-7. Deploy
+**4. Run both servers**
 
-## 5. После деплоя
+```bash
+# Terminal 1: backend, http://localhost:4000
+cd server && npm run dev
 
-Вернитесь в Render и обновите `CLIENT_ORIGIN` на реальный адрес Netlify-сайта (например `https://dom-mechty.netlify.app`) — это защищает API от посторонних запросов.
+# Terminal 2: frontend, http://localhost:5173
+cd client && npm run dev
+```
 
-## Что дальше
+Open **http://localhost:5173**
 
-Как только эта версия заработает — можно постепенно добавлять остальные разделы (Мамин уголок с языками/книгами/Кораном, Хадисы, Что учесть) тем же способом: новая Mongoose-модель на бэке + новый React-компонент на фронте.
+📖 MongoDB Atlas, Render and Netlify step by step: **[docs/SETUP.md](docs/SETUP.md)**
+
+---
+
+<div align="center">
+
+<br />
+
+Every home starts as a dream 🏡
+
+</div>
