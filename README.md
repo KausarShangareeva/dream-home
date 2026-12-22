@@ -53,7 +53,7 @@
 ## 📁 Project Structure
 
 ```
-Dream-home-platform/
+dream-home/
 ├── client/src/
 │   ├── components/          # One file for each tab
 │   ├── data/                # Languages, countries and texts
@@ -74,8 +74,8 @@ Dream-home-platform/
 **1. Clone the repository**
 
 ```bash
-git clone https://github.com/KausarShangareeva/Dream-home-platform.git
-cd Dream-home-platform
+git clone https://github.com/KausarShangareeva/dream-home.git
+cd dream-home
 ```
 
 **2. Install dependencies**
